@@ -4,9 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TCF - Join TornStats and Discord</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Special+Elite&family=Source+Sans+3:wght@400;600;700&family=Pinyon+Script&display=swap" rel="stylesheet">
 <style>
   :root {
     --desk: #15100c;
@@ -80,7 +77,7 @@
   .step { margin-top: 30px; }
   .step h2 {
     display: flex; align-items: center; gap: 14px;
-    font-family: "Special Elite", "Courier New", monospace; font-weight: 400; font-size: 21px; letter-spacing: -.02em;
+    font-family: "Special Elite", "Courier New", monospace; font-weight: 400; font-size: 20px; letter-spacing: -.04em;
     border-bottom: 1px solid rgba(36,26,18,.35); padding-bottom: 9px;
   }
   .num {
@@ -204,7 +201,7 @@
     background: linear-gradient(transparent 12%, rgba(255,206,50,.55) 12% 92%, transparent 92%);
     padding: 0 4px; -webkit-box-decoration-break: clone; box-decoration-break: clone;
   }
-  .step h2 { color: #120b06; -webkit-text-stroke: .45px #120b06; }
+  .step h2 { color: #120b06; }
   .num { position: relative; isolation: isolate; background: none; color: #fff8ea; }
   .num::before {
     content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 50%; background: var(--red);
@@ -212,6 +209,10 @@
             mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n' x='0' y='0' width='100%' height='100%' color-interpolation-filters='sRGB'><feTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='2' seed='4' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -4 3.25'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
   }
   .step h2 .num { -webkit-text-stroke: .4px #fff8ea; }
+  .required { font-size: 19px; line-height: 1.35; }
+  .step h2 { font-weight: 700; white-space: nowrap; line-height: 26px; font-size: 22.5px; letter-spacing: -.062em; word-spacing: -.24em; border-bottom: 2px solid var(--red); }
+  .done { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 30px; font-size: 19px; }
+  .done svg { width: 30px; height: 30px; flex: none; fill: none; stroke: #2f7a2a; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
 </style>
 </head>
 <body>
@@ -265,16 +266,13 @@
     <header>
       <div class="house">THE CORLEONE FAMILY</div>
       <h1>Join TornStats<br>and Discord</h1>
-      <p class="required">You must complete all 3 steps to stay in the faction.</p>
+      <p class="required">Complete these steps to stay in The Corleone Family and unlock the faction armory.</p>
     </header>
-
-    <p class="unlock">Once these steps are complete, your rank will be promoted from <b>initiate</b> and you will gain access to free medical supplies, candy, alcohol, armor, weapons, and more from the <b>faction armory</b>.</p>
-
     <section class="step">
       <h2><span class="num">1</span>Join The Corleone Family on TornStats</h2>
       <ol>
         <li>Create a <a href="https://tornstats.com/">TornStats account</a>.</li>
-        <li>Add a <b>Limited Access</b> API key* to your TornStats account.
+        <li>Add a <b>Limited Access API key*</b> to your TornStats account.
           <div class="note">*See <a href="https://thecorleonefamily.top/creating-api-keys">Creating API keys</a> on the faction website if you need help.</div>
         </li>
         <li>Open the <b>faction list</b> on TornStats, find <b>"The Corleone Family"</b> and simply send an application.
@@ -293,11 +291,15 @@
     <section class="step">
       <h2><span class="num">3</span>Join the faction Discord</h2>
       <ol>
-        <li><b class="first">After you are verified in step 2</b>, join the <b>faction Discord</b>: <a href="https://discord.gg/M5vJmzYqUu">discord.gg/M5vJmzYqUu</a></li>
-        <li>Type <code>/verify</code> in one of our channels.</li>
+        <li>Join the <b>faction Discord</b>: <a href="https://discord.gg/M5vJmzYqUu">discord.gg/M5vJmzYqUu</a></li>
+        <li><b class="first">After you are verified in step 2</b>, type <code>/verify</code> in one of our channels.</li>
       </ol>
-      <p class="check"><b>You're done</b> when you can see all of the faction channels.</p>
     </section>
+
+    <p class="done">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 13l5.5 5.5L20.5 5.5"/></svg>
+      <span><b>You're done</b> when you can see all of the faction channels.</span>
+    </p>
   </article>
 </main>
 
