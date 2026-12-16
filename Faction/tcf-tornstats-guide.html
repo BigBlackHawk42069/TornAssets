@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TCF - Join TornStats and Discord</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Special+Elite&family=Source+Sans+3:wght@400;600;700&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --desk: #15100c;
+    --manila: #c9a56b;
+    --manila-dark: #a9854d;
+    --paper: #f4ecdb;
+    --ink: #241a12;
+    --ink-soft: #5d4a37;
+    --red: #8e1616;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { background: var(--desk); }
+  body {
+    min-height: 100vh;
+    background: radial-gradient(ellipse 70% 40% at 35% 8%, rgba(255,196,120,.16), transparent 70%) no-repeat, var(--desk);
+    color: var(--ink);
+    font-family: "Source Sans 3", "Segoe UI", sans-serif;
+    display: flex; justify-content: center; align-items: flex-start;
+    padding: 48px 16px 56px;
+  }
+
+  /* ---------- folder ---------- */
+  .folder {
+    position: relative;
+    width: 800px; flex-shrink: 0;
+    margin-top: 34px;
+    padding: 22px 22px 26px;
+    background: linear-gradient(160deg, #d6b47a, var(--manila) 45%, var(--manila-dark));
+    border-radius: 4px 10px 10px 10px;
+    box-shadow: 0 22px 40px rgba(0,0,0,.6);
+  }
+  .tab {
+    position: absolute; left: 0; bottom: 100%;
+    padding: 9px 38px 7px 24px;
+    background: #d6b47a;
+    border-radius: 8px 18px 0 0;
+    font-family: "Special Elite", "Courier New", monospace;
+    font-size: 17px; letter-spacing: .1em;
+    color: #3d2c17;
+  }
+
+  /* ---------- sheet ---------- */
+  .sheet {
+    position: relative;
+    background: var(--paper);
+    padding: 40px 48px 34px;
+    box-shadow: 0 2px 8px rgba(50,30,5,.4);
+  }
+  .sheet::after {   /* paper grain */
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .25  0 0 0 0 .12  0 0 0 .18 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    mix-blend-mode: multiply;
+  }
+
+  header { border-bottom: 3px double var(--ink); padding-bottom: 18px; }
+  .house { font-family: "Cinzel", serif; font-weight: 700; font-size: 17px; letter-spacing: .22em; color: var(--red); }
+  h1 { font-family: "Special Elite", "Courier New", monospace; font-weight: 400; font-size: 40px; line-height: 1.15; margin-top: 10px; }
+  .required { margin-top: 10px; font-size: 21px; font-weight: 700; color: var(--red); }
+  .stamp {
+    position: absolute; right: 34px; top: 30px;
+    padding: 6px 16px 4px;
+    border: 3px solid var(--red); outline: 1px solid var(--red); outline-offset: 3px;
+    color: var(--red);
+    font-family: "Special Elite", monospace; font-size: 24px; letter-spacing: .18em;
+    transform: rotate(8deg); opacity: .8;
+  }
+
+  .unlock { margin-top: 20px; font-size: 19px; line-height: 1.45; }
+
+  /* ---------- steps ---------- */
+  .step { margin-top: 30px; }
+  .step h2 {
+    display: flex; align-items: center; gap: 14px;
+    font-family: "Special Elite", "Courier New", monospace; font-weight: 400; font-size: 21px; letter-spacing: -.02em;
+    border-bottom: 1px solid rgba(36,26,18,.35); padding-bottom: 9px;
+  }
+  .num {
+    flex: none; width: 38px; height: 38px; border-radius: 50%;
+    display: grid; place-items: center;
+    background: var(--red); color: var(--paper);
+    font-family: "Source Sans 3", sans-serif; font-weight: 700; font-size: 21px;
+  }
+  ol { list-style: none; counter-reset: a; margin-top: 14px; padding-left: 52px; }
+  ol > li { counter-increment: a; position: relative; font-size: 19px; line-height: 1.45; }
+  ol > li + li { margin-top: 12px; }
+  ol > li::before { content: counter(a, lower-alpha) "."; position: absolute; left: -24px; font-weight: 700; color: var(--ink-soft); }
+  b, strong { font-weight: 700; }
+  code {
+    font-family: "Courier New", monospace; font-weight: 700; font-size: .95em;
+    background: #e6d9bc; border: 1px solid #c4b08a; border-radius: 4px; padding: 0 6px;
+  }
+  .note { margin-top: 6px; font-size: 16.5px; color: var(--ink-soft); }
+  .check {
+    margin: 14px 0 0 52px; padding: 10px 14px;
+    border-left: 4px solid #4d6b32; background: rgba(77,107,50,.12);
+    font-size: 18px;
+  }
+
+  /* ---------- sign-off ---------- */
+  footer { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 34px; border-top: 3px double var(--ink); padding-top: 20px; }
+  .seal { width: 100px; transform: rotate(-8deg); filter: drop-shadow(2px 4px 3px rgba(30,0,0,.45)); }
+  .sig { text-align: center; }
+  .signature { font-family: "Pinyon Script", cursive; font-size: 42px; line-height: 1; color: #1d1430; border-bottom: 1px solid var(--ink-soft); padding: 0 18px 4px; }
+  .sig-name { margin-top: 6px; font-family: "Cinzel", serif; font-weight: 700; font-size: 15px; letter-spacing: .1em; color: var(--ink-soft); }
+
+  /* ========== realism: desk, folder, paper, ink ========== */
+  html { background: #1c1a19; }
+  body {
+    padding: 64px 34px 80px;
+    background: #1c1a19;
+  }
+
+  .folder {
+    margin-top: 30px;
+    padding: 26px 26px 34px;
+    transform: rotate(-.7deg);
+    background: none;
+    box-shadow: none;
+    isolation: isolate;
+  }
+  .folder::before {   /* card stock */
+    content: ""; position: absolute; inset: 0; z-index: -1;
+    border-radius: 3px 9px 11px 8px;
+    background:
+      linear-gradient(90deg, transparent 10px, rgba(70,42,8,.28) 13px, rgba(255,235,190,.3) 16px, transparent 22px),
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='700' height='700'><filter id='n' x='0' y='0' width='100%' height='100%' color-interpolation-filters='sRGB'><feTurbulence type='fractalNoise' baseFrequency='.007' numOctaves='4' seed='14' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .36  0 0 0 0 .22  0 0 0 0 .07  0 0 0 .9 -.36'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n' x='0' y='0' width='100%' height='100%' color-interpolation-filters='sRGB'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' seed='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .24  0 0 0 0 .1  0 0 0 .34 -.04'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='600'><filter id='n' x='0' y='0' width='100%' height='100%' color-interpolation-filters='sRGB'><feTurbulence type='fractalNoise' baseFrequency='.022' numOctaves='5' seed='5' stitchTiles='stitch'/><feDiffuseLighting surfaceScale='2.2' diffuseConstant='1.17' lighting-color='white'><feDistantLight azimuth='235' elevation='58'/></feDiffuseLighting></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),
+      linear-gradient(155deg, #d9b577, #c59d5f 50%, #9d7740);
+    background-blend-mode: normal, multiply, multiply, multiply, normal;
+    box-shadow:
+      inset 0 1px 1px rgba(255,240,205,.75), inset 0 0 24px rgba(90,55,12,.45),
+      0 2px 2px rgba(0,0,0,.45), 8px 14px 18px rgba(0,0,0,.45), 20px 34px 55px rgba(0,0,0,.5);
+  }
+  .tab {
+    background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n' x='0' y='0' width='100%' height='100%' color-interpolation-filters='sRGB'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' seed='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .24  0 0 0 0 .1  0 0 0 .34 -.04'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"), url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='600'><filter id='n' x='0' y='0' width='100%' height='100%' color-interpolation-filters='sRGB'><feTurbulence type='fractalNoise' baseFrequency='.022' numOctaves='5' seed='5' stitchTiles='stitch'/><feDiffuseLighting surfaceScale='2.2' diffuseConstant='1.17' lighting-color='white'><feDistantLight azimuth='235' elevation='58'/></feDiffuseLighting></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"), #d6b274;
+    background-blend-mode: multiply, multiply, normal;
+    box-shadow: inset 0 1px 1px rgba(255,240,205,.75);
+  }
+  .tab span {
+    display: block; padding: 1px 12px; background: #ece2c8;
+    box-shadow: 0 1px 2px rgba(60,35,5,.45); transform: rotate(-.6deg);
+  }
+  .tab { padding: 8px 30px 6px 14px; }
+
+  .under {            /* loose sheet peeking out behind */
+    position: absolute; inset: 24px 20px 30px 32px; z-index: 0;
+    background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n' x='0' y='0' width='100%' height='100%' color-interpolation-filters='sRGB'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' seed='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .24  0 0 0 0 .1  0 0 0 .34 -.04'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"), #e3d8bd;
+    background-blend-mode: multiply, normal;
+    transform: rotate(1.5deg);
+    box-shadow: 0 2px 5px rgba(50,30,5,.45);
+  }
+
+  .sheet {
+    z-index: 1;
+    transform: rotate(.35deg);
+    background: #f2e9d4;
+    box-shadow: 0 1px 1px rgba(50,30,5,.5), 2px 5px 8px rgba(50,30,5,.3), 5px 12px 22px rgba(50,30,5,.22);
+  }
+  .sheet::before {    /* aged edges */
+    content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 3;
+    background:
+      radial-gradient(ellipse 120% 100% at 40% 35%, transparent 62%, rgba(125,86,32,.2) 100%);
+    mix-blend-mode: multiply;
+  }
+  .sheet::after {
+    z-index: 4;
+    background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='700' height='700'><filter id='n' x='0' y='0' width='100%' height='100%' color-interpolation-filters='sRGB'><feTurbulence type='fractalNoise' baseFrequency='.007' numOctaves='4' seed='14' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .36  0 0 0 0 .22  0 0 0 0 .07  0 0 0 .4 -.17'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"), url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n' x='0' y='0' width='100%' height='100%' color-interpolation-filters='sRGB'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' seed='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .24  0 0 0 0 .1  0 0 0 .34 -.04'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"), url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='600'><filter id='n' x='0' y='0' width='100%' height='100%' color-interpolation-filters='sRGB'><feTurbulence type='fractalNoise' baseFrequency='.022' numOctaves='5' seed='5' stitchTiles='stitch'/><feDiffuseLighting surfaceScale='.9' diffuseConstant='1.18' lighting-color='white'><feDistantLight azimuth='235' elevation='58'/></feDiffuseLighting></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    background-blend-mode: multiply, multiply, normal;
+  }
+
+  /* ink that has soaked into the paper */
+  header, .unlock, .step, footer .sig { mix-blend-mode: multiply; }
+  h1, .house { filter: url(#ink); }
+  .stamp {
+    -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n' x='0' y='0' width='100%' height='100%' color-interpolation-filters='sRGB'><feTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='2' seed='4' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -4 3.25'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+            mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n' x='0' y='0' width='100%' height='100%' color-interpolation-filters='sRGB'><feTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='2' seed='4' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -4 3.25'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    mix-blend-mode: multiply;
+  }
+  .stamp { z-index: 2; border-width: 4px; outline: 0; box-shadow: inset 0 0 0 3px #f2e9d4, inset 0 0 0 4.5px var(--red); font-size: 27px; padding: 10px 20px 8px; }
+
+  .clip {
+    position: absolute; z-index: 5; top: -27px; left: 452px; width: 34px; height: 96px;
+    transform: rotate(5deg); overflow: visible;
+    filter: drop-shadow(3px 4px 2px rgba(40,22,0,.45));
+  }
+  .seal { width: 122px; margin: -8px 0 -6px -6px; transform: rotate(-8deg); position: relative; z-index: 5;
+          filter: drop-shadow(1px 2px 1px rgba(40,0,0,.6)) drop-shadow(5px 8px 6px rgba(40,10,0,.35)); }
+  a { color: #1f4a7a; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+  .folder { zoom: .85; }
+
+  .sheet { padding-bottom: 32px; }
+  .first {
+    color: var(--red); text-transform: uppercase; letter-spacing: .02em;
+    background: linear-gradient(transparent 12%, rgba(255,206,50,.55) 12% 92%, transparent 92%);
+    padding: 0 4px; -webkit-box-decoration-break: clone; box-decoration-break: clone;
+  }
+  .step h2 { color: #120b06; -webkit-text-stroke: .45px #120b06; }
+  .num { position: relative; isolation: isolate; background: none; color: #fff8ea; }
+  .num::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 50%; background: var(--red);
+    -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n' x='0' y='0' width='100%' height='100%' color-interpolation-filters='sRGB'><feTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='2' seed='4' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -4 3.25'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+            mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n' x='0' y='0' width='100%' height='100%' color-interpolation-filters='sRGB'><feTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='2' seed='4' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -4 3.25'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+  .step h2 .num { -webkit-text-stroke: .4px #fff8ea; }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="ink" x="-3%" y="-10%" width="106%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="2" seed="6" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="1.8" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <!-- wax: a grayscale height map turned into lit red wax -->
+    <filter id="waxLit" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3" result="grain"/>
+      <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .06 0" result="grainA"/>
+      <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1 0 0 0 0" result="h0"/>
+      <feComposite in="grainA" in2="h0" operator="arithmetic" k2="1" k3="1" result="h1"/>
+      <feGaussianBlur in="h1" stdDeviation="1.4" result="h"/>
+      <feDiffuseLighting in="h" surfaceScale="9" diffuseConstant="1.15" lighting-color="#fff" result="diff">
+        <feDistantLight azimuth="235" elevation="48"/>
+      </feDiffuseLighting>
+      <feSpecularLighting in="h" surfaceScale="9" specularConstant="1.1" specularExponent="28" lighting-color="#ffd6c8" result="spec">
+        <feDistantLight azimuth="235" elevation="42"/>
+      </feSpecularLighting>
+      <feFlood flood-color="#9b1414" result="wax"/>
+      <feBlend in="wax" in2="diff" mode="multiply" result="shaded"/>
+      <feComposite in="shaded" in2="spec" operator="arithmetic" k2="1" k3=".55" result="lit"/>
+      <feComposite in="lit" in2="SourceAlpha" operator="in"/>
+    </filter>
+    <filter id="waxEdge" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="11" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="16" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+
+  </defs>
+</svg>
+
+<main class="folder">
+  <div class="under"></div>
+  <div class="tab"><span>NEW MEMBER FILE</span></div>
+
+  <article class="sheet">
+    <svg class="clip" viewBox="0 0 34 96" aria-hidden="true">
+      <defs><linearGradient id="steel" x1="0" y1="0" x2="34" y2="30" gradientUnits="userSpaceOnUse" spreadMethod="reflect">
+        <stop offset="0" stop-color="#5c6066"/><stop offset=".45" stop-color="#e9ecef"/><stop offset=".7" stop-color="#8a8f96"/><stop offset="1" stop-color="#c3c7cc"/>
+      </linearGradient></defs>
+      <path d="M25 26v50a9.5 9.5 0 0 1-19 0V18a13 13 0 0 1 26 0v54" fill="none" stroke="url(#steel)" stroke-width="3.6" stroke-linecap="round"/>
+    </svg>
+
+    <div class="stamp">REQUIRED</div>
+
+    <header>
+      <div class="house">THE CORLEONE FAMILY</div>
+      <h1>Join TornStats<br>and Discord</h1>
+      <p class="required">You must complete all 3 steps to stay in the faction.</p>
+    </header>
+
+    <p class="unlock">Once these steps are complete, your rank will be promoted from <b>initiate</b> and you will gain access to free medical supplies, candy, alcohol, armor, weapons, and more from the <b>faction armory</b>.</p>
+
+    <section class="step">
+      <h2><span class="num">1</span>Join The Corleone Family on TornStats</h2>
+      <ol>
+        <li>Create a <a href="https://tornstats.com/">TornStats account</a>.</li>
+        <li>Add a <b>Limited Access</b> API key* to your TornStats account.
+          <div class="note">*See <a href="https://thecorleonefamily.top/creating-api-keys">Creating API keys</a> on the faction website if you need help.</div>
+        </li>
+        <li>Open the <b>faction list</b> on TornStats, find <b>"The Corleone Family"</b> and simply send an application.
+        </li>
+      </ol>
+    </section>
+
+    <section class="step">
+      <h2><span class="num">2</span>Join the official Torn Discord &amp; verify your account</h2>
+      <ol>
+        <li>Join the <b>official Torn Discord</b>: <a href="https://discord.gg/KhqW5X2mpa">discord.gg/KhqW5X2mpa</a></li>
+        <li>Type <code>/verify</code> in any of their chat channels and follow the instructions to connect your Torn ID.</li>
+      </ol>
+    </section>
+
+    <section class="step">
+      <h2><span class="num">3</span>Join the faction Discord</h2>
+      <ol>
+        <li><b class="first">After you are verified in step 2</b>, join the <b>faction Discord</b>: <a href="https://discord.gg/M5vJmzYqUu">discord.gg/M5vJmzYqUu</a></li>
+        <li>Type <code>/verify</code> in one of our channels.</li>
+      </ol>
+      <p class="check"><b>You're done</b> when you can see all of the faction channels.</p>
+    </section>
+  </article>
+</main>
+
+</body>
+</html>
