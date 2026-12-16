@@ -58,7 +58,7 @@
     mix-blend-mode: multiply;
   }
 
-  header { border-bottom: 3px double var(--ink); padding-bottom: 18px; }
+  header { border-bottom: 4px double var(--ink); padding-bottom: 18px; }
   .house { font-family: "Cinzel", serif; font-weight: 700; font-size: 17px; letter-spacing: .22em; color: var(--red); }
   h1 { font-family: "Special Elite", "Courier New", monospace; font-weight: 400; font-size: 40px; line-height: 1.15; margin-top: 10px; }
   .required { margin-top: 10px; font-size: 21px; font-weight: 700; color: var(--red); }
@@ -129,14 +129,14 @@
     border-radius: 3px 9px 11px 8px;
     background:
       linear-gradient(90deg, transparent 10px, rgba(70,42,8,.28) 13px, rgba(255,235,190,.3) 16px, transparent 22px),
-      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='700' height='700'><filter id='n' x='0' y='0' width='100%' height='100%' color-interpolation-filters='sRGB'><feTurbulence type='fractalNoise' baseFrequency='.007' numOctaves='4' seed='14' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .36  0 0 0 0 .22  0 0 0 0 .07  0 0 0 .9 -.36'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='700' height='700'><filter id='n' x='0' y='0' width='100%' height='100%' color-interpolation-filters='sRGB'><feTurbulence type='fractalNoise' baseFrequency='.007' numOctaves='4' seed='14' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .36  0 0 0 0 .22  0 0 0 0 .07  0 0 0 .35 -.15'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),
       url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n' x='0' y='0' width='100%' height='100%' color-interpolation-filters='sRGB'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' seed='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .24  0 0 0 0 .1  0 0 0 .34 -.04'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),
-      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='600'><filter id='n' x='0' y='0' width='100%' height='100%' color-interpolation-filters='sRGB'><feTurbulence type='fractalNoise' baseFrequency='.022' numOctaves='5' seed='5' stitchTiles='stitch'/><feDiffuseLighting surfaceScale='2.2' diffuseConstant='1.17' lighting-color='white'><feDistantLight azimuth='235' elevation='58'/></feDiffuseLighting></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),
-      linear-gradient(155deg, #d9b577, #c59d5f 50%, #9d7740);
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='600'><filter id='n' x='0' y='0' width='100%' height='100%' color-interpolation-filters='sRGB'><feTurbulence type='fractalNoise' baseFrequency='.022' numOctaves='5' seed='5' stitchTiles='stitch'/><feDiffuseLighting surfaceScale='.8' diffuseConstant='1.18' lighting-color='white'><feDistantLight azimuth='235' elevation='58'/></feDiffuseLighting></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),
+      linear-gradient(155deg, #d9bb8b, #ccaa76 55%, #b99461);
     background-blend-mode: normal, multiply, multiply, multiply, normal;
     box-shadow:
-      inset 0 1px 1px rgba(255,240,205,.75), inset 0 0 24px rgba(90,55,12,.45),
-      0 2px 2px rgba(0,0,0,.45), 8px 14px 18px rgba(0,0,0,.45), 20px 34px 55px rgba(0,0,0,.5);
+      inset 0 1px 1px rgba(255,240,205,.75), inset 0 0 16px rgba(90,55,12,.28),
+      0 1px 2px rgba(60,40,10,.35), 3px 6px 14px rgba(60,40,10,.22);
   }
   .tab {
     background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n' x='0' y='0' width='100%' height='100%' color-interpolation-filters='sRGB'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' seed='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .24  0 0 0 0 .1  0 0 0 .34 -.04'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"), url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='600'><filter id='n' x='0' y='0' width='100%' height='100%' color-interpolation-filters='sRGB'><feTurbulence type='fractalNoise' baseFrequency='.022' numOctaves='5' seed='5' stitchTiles='stitch'/><feDiffuseLighting surfaceScale='2.2' diffuseConstant='1.17' lighting-color='white'><feDistantLight azimuth='235' elevation='58'/></feDiffuseLighting></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"), #d6b274;
@@ -171,7 +171,7 @@
   }
   .sheet::after {
     z-index: 4;
-    background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='700' height='700'><filter id='n' x='0' y='0' width='100%' height='100%' color-interpolation-filters='sRGB'><feTurbulence type='fractalNoise' baseFrequency='.007' numOctaves='4' seed='14' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .36  0 0 0 0 .22  0 0 0 0 .07  0 0 0 .4 -.17'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"), url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n' x='0' y='0' width='100%' height='100%' color-interpolation-filters='sRGB'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' seed='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .24  0 0 0 0 .1  0 0 0 .34 -.04'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"), url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='600'><filter id='n' x='0' y='0' width='100%' height='100%' color-interpolation-filters='sRGB'><feTurbulence type='fractalNoise' baseFrequency='.022' numOctaves='5' seed='5' stitchTiles='stitch'/><feDiffuseLighting surfaceScale='.9' diffuseConstant='1.18' lighting-color='white'><feDistantLight azimuth='235' elevation='58'/></feDiffuseLighting></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='700' height='700'><filter id='n' x='0' y='0' width='100%' height='100%' color-interpolation-filters='sRGB'><feTurbulence type='fractalNoise' baseFrequency='.007' numOctaves='4' seed='14' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .36  0 0 0 0 .22  0 0 0 0 .07  0 0 0 .2 -.09'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"), url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n' x='0' y='0' width='100%' height='100%' color-interpolation-filters='sRGB'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' seed='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .24  0 0 0 0 .1  0 0 0 .2 -.03'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"), url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='600'><filter id='n' x='0' y='0' width='100%' height='100%' color-interpolation-filters='sRGB'><feTurbulence type='fractalNoise' baseFrequency='.022' numOctaves='5' seed='5' stitchTiles='stitch'/><feDiffuseLighting surfaceScale='.3' diffuseConstant='1.18' lighting-color='white'><feDistantLight azimuth='235' elevation='58'/></feDiffuseLighting></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
     background-blend-mode: multiply, multiply, normal;
   }
 
@@ -213,6 +213,12 @@
   .step h2 { font-weight: 700; white-space: nowrap; line-height: 26px; font-size: 22.5px; letter-spacing: -.062em; word-spacing: -.24em; border-bottom: 2px solid var(--red); }
   .done { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 30px; font-size: 19px; }
   .done svg { width: 30px; height: 30px; flex: none; fill: none; stroke: #2f7a2a; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+  /* ---------- matched to the reference image ---------- */
+  html, body { background: #fff; }
+  .sheet { background: #f6efe0; box-shadow: 0 1px 1px rgba(50,30,5,.35), 1px 3px 7px rgba(50,30,5,.22); }
+  .sheet::before { opacity: .6; }
+  .stamp { box-shadow: inset 0 0 0 3px #f6efe0, inset 0 0 0 4.5px var(--red); }
+  .clip { top: -38px; width: 34px; height: 96px; transform: rotate(3deg); filter: drop-shadow(1.5px 2px 1.2px rgba(40,22,0,.38)); }
 </style>
 </head>
 <body>
@@ -255,10 +261,15 @@
 
   <article class="sheet">
     <svg class="clip" viewBox="0 0 34 96" aria-hidden="true">
-      <defs><linearGradient id="steel" x1="0" y1="0" x2="34" y2="30" gradientUnits="userSpaceOnUse" spreadMethod="reflect">
-        <stop offset="0" stop-color="#5c6066"/><stop offset=".45" stop-color="#e9ecef"/><stop offset=".7" stop-color="#8a8f96"/><stop offset="1" stop-color="#c3c7cc"/>
-      </linearGradient></defs>
-      <path d="M25 26v50a9.5 9.5 0 0 1-19 0V18a13 13 0 0 1 26 0v54" fill="none" stroke="url(#steel)" stroke-width="3.6" stroke-linecap="round"/>
+      <defs>
+        <linearGradient id="steel" x1="0" y1="0" x2="34" y2="22" gradientUnits="userSpaceOnUse" spreadMethod="reflect">
+          <stop offset="0" stop-color="#4d5156"/><stop offset=".45" stop-color="#d9dde1"/><stop offset=".7" stop-color="#777c83"/><stop offset="1" stop-color="#a9aeb4"/>
+        </linearGradient>
+        <!-- the right side of the top arch goes behind the folder, so nothing shows below its top edge -->
+        <clipPath id="tucked"><path d="M-6 -6H40V12H27V102H-6Z"/></clipPath>
+      </defs>
+      <ellipse cx="30.4" cy="12.4" rx="2.8" ry="1" fill="#3c2a0c" opacity=".45"/>
+      <path clip-path="url(#tucked)" d="M24.5 30v46a9 9 0 0 1-18 0V17a12.75 12.75 0 0 1 25.500 0v55" fill="none" stroke="url(#steel)" stroke-width="3" stroke-linecap="round"/>
     </svg>
 
     <div class="stamp">REQUIRED</div>
